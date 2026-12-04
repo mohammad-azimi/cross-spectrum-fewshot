@@ -51,6 +51,12 @@ Ridge alignment improved mean balanced accuracy by 1.78 percentage points at 10 
 
 Aggregate scores, per-draw scores, selected support boxes and exact frame IDs are in the [baseline results](results/baseline/).
 
+### Windows CUDA reproduction
+
+A Windows run on an NVIDIA GeForce GTX 1060 evaluated 8,514 thermal crops from the same 1,013 held-out frames. All nine balanced accuracy means and sample standard deviations matched the CPU baseline to two decimal places.
+
+See the [CUDA run metadata](results/gtx1060/benchmark.json), [summary CSV](results/gtx1060/summary.csv) and [benchmark chart](results/gtx1060/benchmark.png).
+
 ## References
 
 - Heng Zhang et al., [Multispectral Fusion for Object Detection with Cyclic Fuse-and-Refine Blocks](https://arxiv.org/abs/2009.12664), ICIP 2020. Dataset and aligned crops.
