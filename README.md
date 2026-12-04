@@ -45,7 +45,7 @@ The CPU baseline is evaluated on 8,514 thermal crops from 1,013 held-out frames.
 | RGB aligned | 51.70 ± 10.28 | 67.01 ± 5.58 | 70.91 ± 5.04 |
 | Thermal reference | 50.23 ± 10.02 | 66.56 ± 6.86 | 70.16 ± 5.69 |
 
-Ridge alignment improved mean balanced accuracy by 1.78 percentage points at 10 shots. The corresponding macro F1 scores were 60.27% for RGB direct, 63.43% for RGB aligned and 63.52% for the thermal reference.
+Ridge alignment improved mean balanced accuracy by 1.79 percentage points at 10 shots, using the unrounded scores. The corresponding macro F1 scores were 60.27% for RGB direct, 63.43% for RGB aligned and 63.52% for the thermal reference.
 
 ![Balanced accuracy and macro F1 across the three few-shot settings](results/baseline/benchmark.png)
 
@@ -56,6 +56,29 @@ Aggregate scores, per-draw scores, selected support boxes and exact frame IDs ar
 A Windows run on an NVIDIA GeForce GTX 1060 evaluated 8,514 thermal crops from the same 1,013 held-out frames. All nine balanced accuracy means and sample standard deviations matched the CPU baseline to two decimal places.
 
 See the [CUDA run metadata](results/gtx1060/benchmark.json), [summary CSV](results/gtx1060/summary.csv) and [benchmark chart](results/gtx1060/benchmark.png).
+
+### Calibration data budget
+
+This experiment keeps the 10 labeled crops per class, 30 support draws, and held-out thermal queries fixed while changing how many paired frames are available to fit the ridge map. Five permutations from a fixed random seed provide nested groups of 32, 128, and 384 frames. Each fit uses every eligible matched crop from its selected frames. The original 768-frame fit uses one fixed set.
+
+| Paired frames | Matched crop pairs | Balanced accuracy | Change vs. direct RGB (pp) | Macro F1 |
+| ---: | ---: | ---: | ---: | ---: |
+| 32 | 225–247 | 68.34% | −0.79 | 62.27% |
+| 128 | 904–1,012 | 70.05% | +0.92 | 62.98% |
+| 384 | 2,785–2,915 | 70.83% | +1.70 | 63.50% |
+| 768 | 5,741 | 70.91% | +1.79 | 63.43% |
+
+The direct RGB baseline scored 69.13% balanced accuracy and 60.27% macro F1. At 128 frames, each of the five calibration subsets improved mean balanced accuracy, with gains from 0.48 to 1.33 percentage points. The mean score using 384 frames was 0.09 percentage points below the full-budget score.
+
+![Paired calibration budget and changes in balanced accuracy and macro F1](results/calibration_sweep/calibration_budget.png)
+
+Run the same experiment from Windows CMD with the project's CUDA environment.
+
+```bat
+.\.venv\Scripts\python.exe -m cross_spectrum_fewshot --archive "%USERPROFILE%\Downloads\aligned.zip" --device cuda:0 --calibration-sweep --output runs/calibration_gtx1060
+```
+
+The [calibration results](results/calibration_sweep/) include the ordered frame subsets, scores for each support draw, and the gain over direct RGB transfer. The plot's bars span the smallest and largest mean gains across the five subsets at each sampled budget.
 
 ## References
 

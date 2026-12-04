@@ -70,10 +70,11 @@ def encode_frames(archive, frame_ids, encoder, batch_size, paired):
                         np.asarray(labels), frames, boxes)
 
 
-def align_support(calibration, support_rgb):
-    """Fit an affine RGB-to-thermal map using only the paired calibration crops."""
-    rgb = calibration.rgb.astype(np.float64)
-    thermal = calibration.thermal.astype(np.float64)
+def align_support(calibration, support_rgb, crop_indices=None):
+    """Fit an affine RGB-to-thermal map on the selected paired calibration crops."""
+    selection = slice(None) if crop_indices is None else crop_indices
+    rgb = calibration.rgb[selection].astype(np.float64)
+    thermal = calibration.thermal[selection].astype(np.float64)
     rgb_mean = rgb.mean(axis=0)
     thermal_mean = thermal.mean(axis=0)
     rgb -= rgb_mean
@@ -97,6 +98,13 @@ def draw_support(pools, rng):
                       for index in rng.choice(len(pool), max(SHOTS), replace=False)] for pool in pools])
 
 
+def draw_support_sets(support):
+    pools = support_pools(support)
+    rng = np.random.default_rng(SUPPORT_SEED)
+    for _ in range(N_DRAWS):
+        yield draw_support(pools, rng)
+
+
 def scores(labels, predictions):
     count = len(CLASSES)
     matrix = np.bincount(labels * count + predictions, minlength=count * count).reshape(count, count)
@@ -107,6 +115,12 @@ def scores(labels, predictions):
     return {"balanced_accuracy": float(balanced_accuracy), "macro_f1": float(macro_f1)}
 
 
+def prototype_scores(features, picked, test):
+    prototypes = unit_rows(features[picked].mean(axis=1))
+    predictions = np.argmax(test.thermal @ prototypes.T, axis=1)
+    return scores(test.labels, predictions)
+
+
 def evaluate(calibration, support, test):
     if len(np.unique(test.labels)) != len(CLASSES):
         raise ValueError("Held-out test crops must cover every class.")
@@ -115,11 +129,8 @@ def evaluate(calibration, support, test):
         "rgb_aligned": align_support(calibration, support.rgb),
         "thermal_reference": support.thermal,
     }
-    pools = support_pools(support)
-    rng = np.random.default_rng(SUPPORT_SEED)
     episodes, draws = [], []
-    for draw in range(1, N_DRAWS + 1):
-        picked = draw_support(pools, rng)
+    for draw, picked in enumerate(draw_support_sets(support), start=1):
         for label, indices in enumerate(picked):
             for position, index in enumerate(indices, start=1):
                 box = support.boxes[index]
@@ -127,9 +138,8 @@ def evaluate(calibration, support, test):
                                   frame=support.frames[index], x1=box[0], y1=box[1], x2=box[2], y2=box[3]))
         for shots in SHOTS:
             for method, features in method_features.items():
-                prototypes = unit_rows(features[picked[:, :shots]].mean(axis=1))
-                predictions = np.argmax(test.thermal @ prototypes.T, axis=1)
-                episodes.append(dict(draw=draw, shots=shots, method=method, **scores(test.labels, predictions)))
+                result = prototype_scores(features, picked[:, :shots], test)
+                episodes.append(dict(draw=draw, shots=shots, method=method, **result))
     return episodes, draws
 
 
