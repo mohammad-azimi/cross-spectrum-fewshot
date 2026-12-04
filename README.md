@@ -80,6 +80,8 @@ Run the same experiment from Windows CMD with the project's CUDA environment.
 
 The [calibration results](results/calibration_sweep/) include the ordered frame subsets, scores for each support draw, and the gain over direct RGB transfer. The plot's bars span the smallest and largest mean gains across the five subsets at each sampled budget.
 
+The Windows run on an NVIDIA GeForce GTX 1060 reproduced the balanced accuracy means and gains over direct RGB at all four calibration budgets to two decimal places. [CUDA run metadata](results/gtx1060/calibration_sweep/benchmark.json) · [Calibration summary CSV](results/gtx1060/calibration_sweep/summary.csv)
+
 ## References
 
 - Heng Zhang et al., [Multispectral Fusion for Object Detection with Cyclic Fuse-and-Refine Blocks](https://arxiv.org/abs/2009.12664), ICIP 2020. Dataset and aligned crops.

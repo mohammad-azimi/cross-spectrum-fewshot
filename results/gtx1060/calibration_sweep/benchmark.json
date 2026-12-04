@@ -1,0 +1,134 @@
+{
+  "dataset": "FLIR-Aligned (Zhang et al.)",
+  "archive_sha256": "1771794405fcbbb90a7d898845bfe551e3f3f52b5ffae7185a88cb8c356e74ff",
+  "held_out_source_split": "align_validation.txt",
+  "classes": [
+    "person",
+    "car",
+    "bicycle"
+  ],
+  "data_counts": {
+    "calibration": {
+      "frames": 768,
+      "crops": 5741,
+      "class_counts": {
+        "person": 1326,
+        "car": 3945,
+        "bicycle": 470
+      }
+    },
+    "support": {
+      "frames": 400,
+      "crops": 2646,
+      "class_counts": {
+        "person": 677,
+        "car": 1799,
+        "bicycle": 170
+      }
+    },
+    "test": {
+      "frames": 1013,
+      "crops": 8514,
+      "class_counts": {
+        "person": 4044,
+        "car": 4111,
+        "bicycle": 359
+      }
+    }
+  },
+  "encoder": "torchvision ResNet-18 IMAGENET1K_V1, frozen, 512-D pooled features",
+  "minimum_crop_side": 12,
+  "encoder_input_side": 128,
+  "support_seed": 7,
+  "draws": 30,
+  "shots": [
+    10
+  ],
+  "ridge_alpha": 1.0,
+  "device": "cuda:0",
+  "gpu": "NVIDIA GeForce GTX 1060",
+  "batch_size": 64,
+  "python": "3.12.6",
+  "torch": "2.7.1+cu118",
+  "torchvision": "0.22.1+cu118",
+  "numpy": "2.3.5",
+  "experiment": "calibration_budget_sweep",
+  "summary": [
+    {
+      "calibration_frames": 32,
+      "crop_pairs_min": 225,
+      "crop_pairs_max": 247,
+      "calibration_subsets": 5,
+      "support_draws_per_subset": 30,
+      "balanced_accuracy_direct_mean": 0.6912588091163213,
+      "balanced_accuracy_thermal_mean": 0.7016432384541521,
+      "balanced_accuracy_aligned_mean": 0.6833852635388514,
+      "balanced_accuracy_gain_mean": -0.007873545577469918,
+      "balanced_accuracy_gain_min": -0.018685437447420093,
+      "balanced_accuracy_gain_max": 0.006095505662413044,
+      "macro_f1_direct_mean": 0.602666384923458,
+      "macro_f1_thermal_mean": 0.6352249036726869,
+      "macro_f1_aligned_mean": 0.622692489355208,
+      "macro_f1_gain_mean": 0.02002610443174992,
+      "macro_f1_gain_min": 0.013381747475245986,
+      "macro_f1_gain_max": 0.026787456868301213
+    },
+    {
+      "calibration_frames": 128,
+      "crop_pairs_min": 904,
+      "crop_pairs_max": 1012,
+      "calibration_subsets": 5,
+      "support_draws_per_subset": 30,
+      "balanced_accuracy_direct_mean": 0.6912588091163213,
+      "balanced_accuracy_thermal_mean": 0.7016432384541521,
+      "balanced_accuracy_aligned_mean": 0.7004768129294001,
+      "balanced_accuracy_gain_mean": 0.009218003813078798,
+      "balanced_accuracy_gain_min": 0.004828905157123782,
+      "balanced_accuracy_gain_max": 0.013259954169132815,
+      "macro_f1_direct_mean": 0.602666384923458,
+      "macro_f1_thermal_mean": 0.6352249036726869,
+      "macro_f1_aligned_mean": 0.6297897067852412,
+      "macro_f1_gain_mean": 0.027123321861783158,
+      "macro_f1_gain_min": 0.023104455965411625,
+      "macro_f1_gain_max": 0.03136768484444178
+    },
+    {
+      "calibration_frames": 384,
+      "crop_pairs_min": 2785,
+      "crop_pairs_max": 2915,
+      "calibration_subsets": 5,
+      "support_draws_per_subset": 30,
+      "balanced_accuracy_direct_mean": 0.6912588091163213,
+      "balanced_accuracy_thermal_mean": 0.7016432384541521,
+      "balanced_accuracy_aligned_mean": 0.7082523148133022,
+      "balanced_accuracy_gain_mean": 0.01699350569698082,
+      "balanced_accuracy_gain_min": 0.014952237884198893,
+      "balanced_accuracy_gain_max": 0.02048333598103694,
+      "macro_f1_direct_mean": 0.602666384923458,
+      "macro_f1_thermal_mean": 0.6352249036726869,
+      "macro_f1_aligned_mean": 0.6349670762407881,
+      "macro_f1_gain_mean": 0.032300691317330044,
+      "macro_f1_gain_min": 0.02947767337964868,
+      "macro_f1_gain_max": 0.034896643650651114
+    },
+    {
+      "calibration_frames": 768,
+      "crop_pairs_min": 5741,
+      "crop_pairs_max": 5741,
+      "calibration_subsets": 1,
+      "support_draws_per_subset": 30,
+      "balanced_accuracy_direct_mean": 0.6912588091163215,
+      "balanced_accuracy_thermal_mean": 0.701643238454152,
+      "balanced_accuracy_aligned_mean": 0.7091444301821566,
+      "balanced_accuracy_gain_mean": 0.017885621065835116,
+      "balanced_accuracy_gain_min": 0.017885621065835116,
+      "balanced_accuracy_gain_max": 0.017885621065835116,
+      "macro_f1_direct_mean": 0.602666384923458,
+      "macro_f1_thermal_mean": 0.6352249036726868,
+      "macro_f1_aligned_mean": 0.6342716746043691,
+      "macro_f1_gain_mean": 0.03160528968091106,
+      "macro_f1_gain_min": 0.03160528968091106,
+      "macro_f1_gain_max": 0.03160528968091106
+    }
+  ]
+}
